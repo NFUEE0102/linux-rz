@@ -3272,6 +3272,36 @@
 			status = "okay";
 		};
 
+		cr8_0_rproc: cr8-core0 {
+			compatible = "renesas,rzv2h-cr8";
+			reg = <0x0 0x12040000 0x0 0x40000>,
+			      <0x0 0xC0000000 0x0 0x10000000>;
+			reg-names = "cr8_tcm", "cr8_ddr";
+			memory-region = <&cr8_0_vring0>, <&cr8_0_vring1>,
+					<&cr8_0_buffer>;
+			renesas,rz-cpg = <&cpg>;
+			renesas,rz-sysc = <&sys>;
+			renesas,rz-core = <1>;
+			renesas,rz-rsctbl = <0x42F02000>;
+			power-domains = <&cpg>;
+			status = "okay";
+		};
+
+		cr8_1_rproc: cr8-core1 {
+			compatible = "renesas,rzv2h-cr8";
+			reg = <0x0 0x12080000 0x0 0x40000>,
+			      <0x0 0xD0000000 0x0 0x10000000>;
+			reg-names = "cr8_tcm", "cr8_ddr";
+			memory-region = <&cr8_1_vring0>, <&cr8_1_vring1>,
+					<&cr8_1_buffer>;
+			renesas,rz-cpg = <&cpg>;
+			renesas,rz-sysc = <&sys>;
+			renesas,rz-core = <2>;
+			renesas,rz-rsctbl = <0x42F04000>;
+			power-domains = <&cpg>;
+			status = "okay";
+		};
+
 	};
 
 	thermal-zones {

@@ -590,12 +590,17 @@ static int rz_rproc_probe(struct platform_device *pdev)
 	}
 	}
 
-	/* Get secure and non-secure vector address */
-	for (i = 0; i < 2; i++) {
-		if (of_property_read_u32_index(np, "renesas,rz-bootaddrs", i,
-						       &pdata->bootaddr[i])) {
-			dev_err(dev, "invalid boot address\n");
-			return -EINVAL;
+	/*
+	 * Secure and non-secure vector addresses. Only the CM33 needs these:
+	 * the CR8 takes its entry point from the loaded ELF instead.
+	 */
+	if (pdata->core == CM33_CORE_NUMBER) {
+		for (i = 0; i < 2; i++) {
+			if (of_property_read_u32_index(np, "renesas,rz-bootaddrs", i,
+							       &pdata->bootaddr[i])) {
+				dev_err(dev, "invalid boot address\n");
+				return -EINVAL;
+			}
 		}
 	}
 

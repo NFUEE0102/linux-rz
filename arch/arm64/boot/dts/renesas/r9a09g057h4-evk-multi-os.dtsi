@@ -70,5 +70,55 @@
                interrupts = <0x00 0x180 0x04>;
                status = "okay";
        };
-};
 
+       /*
+        * Per-core carveouts for CR8_0 / CR8_1.
+        * The 0x42F00000 / 0x43000000 block above stays as-is: it is shared by
+        * CM33 and by firmware built for the U-Boot invocation flow.
+        */
+       reserved-memory {
+               #address-cells = <2>;
+               #size-cells = <2>;
+               ranges;
+
+               cr8_0_vring0: vring0@43800000 {
+                       reg = <0x0 0x43800000 0x0 0x50000>;
+                       no-map;
+               };
+
+               cr8_0_vring1: vring1@43900000 {
+                       reg = <0x0 0x43900000 0x0 0x50000>;
+                       no-map;
+               };
+
+               cr8_0_buffer: buffer@43a00000 {
+                       reg = <0x0 0x43A00000 0x0 0x300000>;
+                       no-map;
+               };
+
+               cr8_1_vring0: vring0@44000000 {
+                       reg = <0x0 0x44000000 0x0 0x50000>;
+                       no-map;
+               };
+
+               cr8_1_vring1: vring1@44100000 {
+                       reg = <0x0 0x44100000 0x0 0x50000>;
+                       no-map;
+               };
+
+               cr8_1_buffer: buffer@44200000 {
+                       reg = <0x0 0x44200000 0x0 0x300000>;
+                       no-map;
+               };
+       };
+
+       rsctbl-cr8-0@42f02000 {
+               compatible = "shm_uio";
+               reg = <0x0 0x42F02000 0x0 0x1000>;
+       };
+
+       rsctbl-cr8-1@42f04000 {
+               compatible = "shm_uio";
+               reg = <0x0 0x42F04000 0x0 0x1000>;
+       };
+};
